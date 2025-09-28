@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>جدول اطلاعات شخص</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@33.003/misc/Farsi-Digits/Vazirmatn-FD-font-face.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <table id="personTable">
+    <caption>اطلاعات شخص</caption>
+    <thead>
+      <tr>
+        <th>نام</th>
+        <th>نام خانوادگی</th>
+        <th>سن</th>
+        <th>شماره ملی</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- ردیف داده‌ها توسط جاوااسکریپت ساخته می‌شود -->
+    </tbody>
+  </table>
+
+  <script>
+  const person = [
+    { firstName: "علی", lastName: "محمدی", age: 25, SSN: "1251888" },
+    { firstName: "محمد", lastName: "کریمی", age: 30, SSN: "2251999" },
+    { firstName: "محسن", lastName: "رضایی", age: 28, SSN: "3251777" }
+  ];
+
+  const tableBody = document.getElementById("personTable").querySelector("tbody");
+
+  for (let i = 0; i < person.length; i++) {
+    const row = document.createElement("tr");
+
+    const nameCell = document.createElement("td");
+    nameCell.textContent = person[i].firstName;
+    row.appendChild(nameCell);
+
+    const lastNameCell = document.createElement("td");
+    lastNameCell.textContent = person[i].lastName;
+    row.appendChild(lastNameCell);
+
+    const ageCell = document.createElement("td");
+    ageCell.textContent = person[i].age;
+    row.appendChild(ageCell);
+
+    const ssnCell = document.createElement("td");
+    ssnCell.textContent = person[i].SSN;
+    row.appendChild(ssnCell);
+
+    tableBody.appendChild(row);
+  }
+</script>
+
+
+</body>
+</html>
